@@ -1,0 +1,87 @@
+<view class="page-wrap home-wrap">
+  <view class="cover">
+    <view class="cover-copy">
+      <view class="meta">4～24 人 · 不用开麦</view>
+      <view class="slogan">你负责画，</view>
+      <view class="slogan gold">一传就歪！</view>
+    </view>
+    <button class="sketch" bindtap="onFlip" hover-class="pressed" aria-label="点击切换传画前和传歪后示范">
+      <view class="tape"></view>
+      <art-view ink="{{cat}}" extra="{{revealed ? ears : []}}" show-extra="{{true}}" height-rpx="{{145}}" compact="{{true}}" />
+      <view class="sketch-caption">{{revealed ? '传歪：兔子？' : '原题：小猫！'}} <text>↻</text></view>
+    </button>
+    <view class="strap">击鼓传花画接龙，再给全桌跑偏名画配梗。</view>
+  </view>
+
+  <view wx:if="{{lastRoom && cloudReady}}" class="between resume">
+    <view><text class="bold">上次房号 {{lastRoom.code}}</text><view class="hint">按原座位继续</view></view>
+    <button class="btn btn-mini" hover-class="btn-hover" bindtap="onRejoin" disabled="{{busy !== ''}}">回座 →</button>
+  </view>
+
+  <view wx:if="{{cloudReady}}" class="card play-card">
+    <view class="row nick">
+      <view class="avatar">{{avatarEmoji}}</view>
+      <input class="flex-1 name" maxlength="10" placeholder="输入你的游戏昵称" value="{{nickname}}"
+        bindinput="onNameInput" disabled="{{busy !== ''}}" />
+      <button class="link" hover-class="pressed" bindtap="onRandomName" disabled="{{busy !== ''}}">换个昵称</button>
+    </view>
+    <block wx:if="{{!joining}}">
+      <button class="btn btn-wide btn-primary action" hover-class="btn-hover" bindtap="onCreateRoom"
+        loading="{{busy === 'create'}}" disabled="{{busy !== ''}}">创建房间</button>
+      <button class="btn btn-wide btn-lemon action" hover-class="btn-hover" bindtap="onToggleJoin">输入房号加入</button>
+      <view class="hint centered">进房后可选时长和词包，再邀请好友</view>
+    </block>
+    <block wx:else>
+      <view class="between join-label">
+        <text class="h3">朋友的房号</text>
+        <button class="link" bindtap="onToggleJoin" disabled="{{busy !== ''}}">返回开房</button>
+      </view>
+      <input type="number" maxlength="6" focus="{{joining}}" class="code" value="{{roomCode}}"
+        placeholder="6 位数字" bindinput="onCodeInput" bindconfirm="onJoinRoom" confirm-type="done" />
+      <button class="btn btn-wide btn-lemon action" hover-class="btn-hover" bindtap="onJoinRoom"
+        loading="{{busy === 'join'}}" disabled="{{busy !== '' || roomCode.length !== 6}}">加入这桌</button>
+    </block>
+  </view>
+  <view wx:else class="offline">当前可离线试玩，联机需要连接微信云开发。</view>
+
+  <view class="card practice">
+    <view class="between">
+      <view class="flex-1">
+        <view class="h3">单人试玩</view>
+        <view class="hint">{{sizeIndex + 4}} 人模拟桌 · {{gameMode === 'flash' ? '约 6 分钟' : '约 14 分钟'}}</view>
+      </view>
+      <button class="btn btn-mini btn-mint try" hover-class="btn-hover" data-jump="0" bindtap="onStartDemo">开始试玩</button>
+    </view>
+    <button class="expand" hover-class="pressed" bindtap="onTogglePractice">
+      <text>试玩设置和单关练习</text><text>{{practiceOpen ? '收起 −' : '展开 ＋'}}</text>
+    </button>
+    <block wx:if="{{practiceOpen}}">
+      <view class="row options">
+        <picker class="flex-1" mode="selector" range="{{sizeOptions}}" value="{{sizeIndex}}" bindchange="onSizeChange">
+          <view class="pick">{{sizeOptions[sizeIndex]}} ▾</view>
+        </picker>
+        <button wx:for="{{modes}}" wx:key="id" bindtap="onSelectMode" data-mode="{{item.id}}"
+          class="pick flex-1 {{gameMode === item.id ? 'chosen' : ''}}">{{item.text}}</button>
+      </view>
+      <view class="row options">
+        <button wx:for="{{packList}}" wx:key="id" bindtap="onSelectPack" data-pack="{{item.id}}"
+          class="pick flex-1 {{pack === item.id ? 'chosen' : ''}}">{{item.name}}</button>
+      </view>
+      <view class="hint">直接跳到想练的环节，随时可暂停、快进。</view>
+      <view class="practice-grid">
+        <button wx:for="{{jumps}}" wx:key="*this" class="btn btn-mini" hover-class="btn-hover"
+          data-jump="{{index + 1}}" bindtap="onStartDemo">{{item}}</button>
+      </view>
+    </block>
+  </view>
+
+  <button class="guide-toggle" bindtap="onToggleGuide" hover-class="pressed">{{guideOpen ? '收起玩法 −' : '三关怎么玩？ ＋'}}</button>
+  <view wx:if="{{guideOpen}}" class="card guide">
+    <view class="h3">01　传画接龙</view>
+    <view>像击鼓传花一样顺时针传画：40 秒起手画 → 下家看画猜词 → 再下家接力重画 → 终极猜词。画完随时点「传给下家」，全桌交棒立刻推进！</view>
+    <view class="h3">02　双线快战</view>
+    <view>胜者组埋雷捡星，逆袭组用表情传话。两组同时玩，谁都不淘汰。</view>
+    <view class="h3">03　名画整活夜</view>
+    <view>给首关传歪的画配梗，押一幅翻倍，再匿名选出最有趣的配文。</view>
+  </view>
+</view>

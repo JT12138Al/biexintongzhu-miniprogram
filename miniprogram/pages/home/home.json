@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "别信同桌",
+  "enableShareAppMessage": true,
+  "usingComponents": {
+    "art-view": "/components/art-view/art-view"
+  }
+}

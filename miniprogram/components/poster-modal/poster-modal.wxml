@@ -1,0 +1,38 @@
+<view wx:if="{{visible}}" class="poster-mask" catchtouchmove="noop">
+  <view class="poster-sheet">
+    <view class="poster-header">
+      <text class="poster-title">本桌名画整活报</text>
+      <view class="poster-close" bindtap="onClose">✕</view>
+    </view>
+
+    <view class="poster-preview-wrap">
+      <view wx:if="{{generating}}" class="poster-loading">
+        <text class="poster-loading-text">正在把本桌抽象名画印成报纸…</text>
+      </view>
+      <image
+        wx:elif="{{imagePath}}"
+        src="{{imagePath}}"
+        mode="widthFix"
+        class="poster-img"
+        show-menu-by-longpress="true"
+      ></image>
+      <view wx:else class="poster-loading">
+        <text class="poster-loading-text">{{errorText || '生成失败，请重试'}}</text>
+      </view>
+    </view>
+
+    <view class="poster-actions">
+      <button class="btn btn-primary" hover-class="btn-hover" bindtap="onSave" disabled="{{generating || !imagePath}}">保存到相册</button>
+      <button class="btn btn-lemon" hover-class="btn-hover" bindtap="onShareImage" disabled="{{generating || !imagePath}}">发给好友/群</button>
+    </view>
+    <text class="poster-tip">也可以直接长按上方图片转发到微信群</text>
+  </view>
+
+  <!-- 隐藏离屏绘制画布 -->
+  <canvas
+    type="2d"
+    id="posterCanvas"
+    class="offscreen-canvas"
+    style="width: {{canvasW}}px; height: {{canvasH}}px;"
+  ></canvas>
+</view>

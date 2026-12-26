@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "别信同桌",
+  "enableShareAppMessage": true,
+  "usingComponents": {
+    "art-view": "/components/art-view/art-view",
+    "draw-pad": "/components/draw-pad/draw-pad",
+    "poster-modal": "/components/poster-modal/poster-modal"
+  }
+}

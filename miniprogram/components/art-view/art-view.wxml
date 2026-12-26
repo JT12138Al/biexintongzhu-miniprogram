@@ -1,0 +1,9 @@
+<view class="art-box {{compact ? 'compact' : ''}}" style="height: {{heightRpx}}rpx;">
+  <canvas
+    wx:if="{{hasInk}}"
+    type="2d"
+    id="artCanvas"
+    class="art-canvas"
+  ></canvas>
+  <view wx:else class="art-empty">本轮未收到画作</view>
+</view>

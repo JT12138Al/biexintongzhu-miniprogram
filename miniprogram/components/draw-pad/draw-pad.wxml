@@ -1,0 +1,27 @@
+<view class="pad-wrap">
+  <view class="pad-stage">
+    <canvas
+      type="2d"
+      id="drawCanvas"
+      class="pad-canvas"
+      disable-scroll="true"
+      catchtouchstart="onTouchStart"
+      catchtouchmove="onTouchMove"
+      catchtouchend="onTouchEnd"
+      catchtouchcancel="onTouchEnd"
+    ></canvas>
+  </view>
+
+  <view wx:if="{{extraMode}}" class="ink-meter">
+    <text class="ink-meter-label">当前单笔墨水</text>
+    <view class="ink-meter-track">
+      <view class="ink-meter-fill {{inkPct >= 90 ? 'warn' : ''}}" style="width: {{inkPct}}%;"></view>
+    </view>
+  </view>
+
+  <view class="pad-bar">
+    <button class="btn btn-mini" hover-class="btn-hover" bindtap="onUndo" disabled="{{!strokeCount}}">撤一笔</button>
+    <text class="pad-status">{{statusText}}</text>
+    <button class="btn btn-mini" hover-class="btn-hover" bindtap="onClear" disabled="{{!strokeCount}}">{{extraMode ? '清空添笔' : '清空'}}</button>
+  </view>
+</view>
